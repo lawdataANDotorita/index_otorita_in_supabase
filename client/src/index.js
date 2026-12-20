@@ -156,7 +156,8 @@ export default {
 				{ role: 'user', content: newQuery }
 			];
 			chatCompletion = await oOpenAi.chat.completions.create({
-				model: 'gpt-4.1',
+				model: "gpt-6-luna",
+				reasoning_effort: "none",
 				messages:messagesForOpenAI,
 				temperature: 0,
 				presence_penalty: 0,
@@ -176,7 +177,8 @@ export default {
 				{ role: 'user', content: messages.query }
 			];
 			chatCompletion = await oOpenAi.chat.completions.create({
-				model: 'gpt-4.1-mini',
+				model: "gpt-6-luna",
+				reasoning_effort: "none",
 				messages:messagesForOpenAI,
 				temperature: 1.1,
 				presence_penalty: 0,
@@ -487,7 +489,8 @@ export default {
 			
 			// Call OpenAI with stream:true.
 			const chatCompletion = await oOpenAi.chat.completions.create({
-				  model: parseInt(oNewQuery.type)===1 ? "gpt-4.1" : "gpt-4.1-mini",
+				  model: "gpt-6-luna",
+				  reasoning_effort: "none",
 				  messages: messagesForOpenAI,
 				  temperature:0,
 				  presence_penalty: 0,
@@ -561,7 +564,7 @@ export default {
 				}
 			}
 
-			arSources.push("metadata_for_debug"+"*%*"+oNewQuery.question+"^^^"+oNewQuery.type+"^^^"+(parseInt(oNewQuery.type)===1 ? "gpt-4.1" : "gpt-4.1-mini")+"^^^"+
+			arSources.push("metadata_for_debug"+"*%*"+oNewQuery.question+"^^^"+oNewQuery.type+"^^^"+"gpt-6-luna"+"^^^"+
 					sModel+"^^^"+bExcludeQA
 			);
 
